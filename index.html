@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>5 minutos que protegen — Prototipo (Etapa 1)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: phone-first single column app; sticky top bar, view panel, fixed bottom tab bar. Palette echoes the ID badge card (cacao brown + sage). */
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --surface-2:#EEF1EA; --ink:#1F2421; --muted:#5D655F; --line:#DCE1D8;
+  --brand:#7A4E3A; --brand-ink:#FFFFFF; --sage:#4E6B4B; --sage-soft:#E3EADF; --ok:#2E7D4F; --ok-soft:#E1F1E6; --warn:#9A5B14; --warn-soft:#F7ECDD; --bad:#A23B32; --bad-soft:#F6E2DF;
+  --display:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --body:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151815; --surface:#1E221F; --surface-2:#262B27; --ink:#ECEFEA; --muted:#A6AEA8; --line:#333A35;
+  --brand:#C8977F; --brand-ink:#1A1310; --sage:#9DBB98; --sage-soft:#28332A; --ok:#7CCB98; --ok-soft:#1F3227; --warn:#E4B06E; --warn-soft:#352A1C; --bad:#F09A8F; --bad-soft:#3A2321; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151815; --surface:#1E221F; --surface-2:#262B27; --ink:#ECEFEA; --muted:#A6AEA8; --line:#333A35;
+  --brand:#C8977F; --brand-ink:#1A1310; --sage:#9DBB98; --sage-soft:#28332A; --ok:#7CCB98; --ok-soft:#1F3227; --warn:#E4B06E; --warn-soft:#352A1C; --bad:#F09A8F; --bad-soft:#3A2321; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:var(--brand-ink);
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand b{font:600 17px/1.2 var(--display);letter-spacing:.01em}
+.brand span{font-size:12px;opacity:.85}
+.lang{display:flex;border:1px solid color-mix(in srgb,var(--brand-ink) 45%,transparent);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:var(--brand-ink);font:600 12px var(--body);padding:6px 11px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--brand-ink);color:var(--brand)}
+main{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.notice{font-size:12.5px;color:var(--warn);background:var(--warn-soft);border-radius:10px;padding:9px 12px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:22px;line-height:1.25}
+h2{font-size:18px}
+h3{font-size:15.5px}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.hero{background:var(--sage);color:#fff;border:0}
+:root[data-theme="dark"] .hero{color:#0F1510}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{color:#0F1510}}
+.hero .eyebrow{color:inherit;opacity:.85}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;color:inherit;min-width:0}
+.qa:hover{border-color:var(--sage)}
+.qa b{font:600 14.5px var(--display)}
+.qa span{font-size:12.5px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.steps li label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;cursor:pointer}
+.steps input{margin-top:3px;accent-color:var(--sage);width:18px;height:18px;flex:none}
+.steps small{display:block;color:var(--muted);font-size:12.5px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sage);width:0;transition:width .3s}
+.module{gap:12px}
+.module .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pill{font:600 11.5px var(--body);padding:3px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.video{aspect-ratio:16/9;max-width:100%;border-radius:10px;background:repeating-linear-gradient(135deg,var(--surface-2) 0 12px,var(--surface) 12px 24px);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:12px;border:1px dashed var(--line)}
+ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.btn{font:600 14px var(--body);border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tabs button{font:600 13px var(--body);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 15px var(--display)}
+.swap{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.swap:first-child{border-top:0}
+.tag{font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;flex:none;margin-top:2px}
+.tag.free{background:var(--ok-soft);color:var(--ok)}
+.tag.low{background:var(--sage-soft);color:var(--sage)}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:6px;color:var(--muted)}
+.weeks{display:flex;gap:6px}
+.weeks button{flex:1;font:600 13px var(--body);padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.weeks button[aria-selected="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer}
+.opt:hover{border-color:var(--sage)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{border-radius:10px;padding:12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
+.fb b{font-family:var(--display)}
+.tip{border-left:3px solid var(--brand);padding-left:10px;font-size:14px}
+.ev{display:flex;gap:12px;align-items:flex-start}
+.ev .when{flex:none;width:96px;overflow-wrap:anywhere;font:600 12px var(--body);color:var(--sage);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.ev .body{min-width:0;display:flex;flex-direction:column;gap:6px}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+nav.tabbar .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 10px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600}
+nav.tabbar a[aria-current="page"]{color:var(--brand)}
+nav.tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>5 minutos que protegen</b><span data-t="sub"></span></div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="lang-es" type="button" aria-pressed="true">ES</button>
+      <button id="lang-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="tabbar" aria-label="Secciones">
+  <div class="in">
+    <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nav_home"></span></a>
+    <a href="#modulos" data-v="modulos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span data-t="nav_mod"></span></a>
+    <a href="#herramientas" data-v="herramientas"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span data-t="nav_tools"></span></a>
+    <a href="#caso" data-v="caso"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M12 8v3M12 13.5v.5"/></svg><span data-t="nav_case"></span></a>
+    <a href="#evaluaciones" data-v="evaluaciones"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M8.5 13l2.5 2.5L16 11"/></svg><span data-t="nav_eval"></span></a>
+  </div>
+</nav>
+
+<script>
+(function(){
+const S = {
+es:{
+ sub:"Consejería breve para el cuidado posparto",
+ nav_home:"Inicio",nav_mod:"Módulos",nav_tools:"Herramientas",nav_case:"Caso",nav_eval:"Evaluaciones",
+ proto:"Prototipo para la prueba de usabilidad (Etapa 1). No es el adiestramiento y no recoge ni envía datos. Los videos y los enlaces de REDCap aún no están activos.",
+ eff:"Estrategias educativas para reducir la posible exposición a químicos ambientales mientras se apoya la lactancia. Este proyecto no ha demostrado que estas estrategias reduzcan los químicos en la leche materna ni que mejoren la salud de los bebés.",
+ joinT:"¿Quieres participar?", joinB:"Revisa si eres elegible y completa tu inscripción en REDCap, a tu ritmo. Toma unos 20 minutos.", joinBtn:"Quiero participar", joinPending:"No disponible en el prototipo",
+ hello:"Hola, colega", heroTitle:"Cinco minutos pueden cambiar lo que una madre sabe sobre los bisfenoles y los ftalatos.",
+ heroBody:"Aquí tienes los módulos, el protocolo, los casos de cada dos semanas y tus evaluaciones.",
+ quick:"Accesos rápidos",
+ qa:[["herramientas","Protocolo en 5 minutos","Preguntar, Aconsejar, Ayudar"],["caso","Caso de la semana","Semanas 1, 3, 5 y 7"],["modulos","Módulos","4 videos, unos 30 minutos"],["evaluaciones","Evaluaciones","Inicio, fin del adiestramiento y semana 8"]],
+ progress:"Tu progreso", progressNote:"Se guarda solo en este dispositivo. La app no envía ni guarda datos personales.",
+ steps:[["Consentimiento, encuesta y prueba previa","En REDCap, antes de los módulos"],["Cuatro módulos","Unos 30 minutos, a tu ritmo"],["Caso de práctica en la app","Unos 5 minutos, con respuestas modelo"],["Caso de evaluación","Unos 15 minutos en REDCap; puedes consultar tu tarjeta"],["Casos de las semanas 1, 3, 5 y 7","2 minutos cada uno"],["Encuesta de la semana 8","Práctica en los últimos 7 días"]],
+ of:"de", done:"completados",
+ modTitle:"Módulos", modIntro:"Cuatro videos de 7 a 8 minutos y un caso de práctica. Todo es a tu ritmo, sin reuniones en vivo.",
+ pcTitle:"Caso de práctica", pcIntro:"Lee lo que dice la madre, escribe lo que le dirías y compáralo con la respuesta modelo. Tu respuesta no se guarda ni se envía.", pcYour:"Tu respuesta", pcShow:"Ver respuesta modelo", pcHide:"Ocultar respuesta modelo", pcModel:"Respuesta modelo", pcCheck:"Antes del caso de evaluación, repasa que tu consejería: empieza con calma, afirma la lactancia, hace las preguntas, da los dos mensajes, deja que la madre escoja de 1 a 3 cambios, confirma con enseñanza de vuelta, ofrece la tarjeta y no afirma daños sin evidencia.",
+ pc:[["«Vi en las noticias algo de químicos en los plásticos y me asusté. ¿Le estoy haciendo daño a mi bebé?»","«Qué bueno que preguntas. Lactar sigue siendo lo mejor para tu bebé. Algunos plásticos, latas y productos con fragancia tienen químicos como los bisfenoles y los ftalatos; no hay prueba de que le estés haciendo daño, pero con cambios sencillos puedes bajar la exposición. ¿Te hago unas preguntas rápidas?»"],["«Como mucha comida enlatada porque es rápida, y caliento todo en el microondas en los envases plásticos.»","«Gracias por contarme. ¿Manejas recibos en tu trabajo o usas productos con fragancia? ¿Te extraes leche? Ojo: “libre de BPA” no siempre significa libre de bisfenoles.»"],["«No me extraigo leche. ¿Qué hago? No tengo mucho tiempo.»","«Escoge de uno a tres cambios, empezando por los gratis: calentar la comida en un plato de vidrio o cerámica y no echar comida caliente en plástico. ¿Cuál vas a intentar esta semana? Te dejo esta tarjeta; el código QR tiene un video corto.»"]],
+ videoSoon:"Video en producción: no está disponible en el prototipo. Revisa los puntos clave.", markDone:"Marcar como visto", markUndo:"Visto ✓", min:"min",
+ mods:[
+  ["Dónde se encuentran los bisfenoles y los ftalatos","7",["Bisfenoles: latas, plásticos calentados y recibos térmicos. Ftalatos: plásticos de vinilo, empaques de alimentos y productos con fragancia.","«Libre de BPA» no siempre es libre de bisfenoles: muchos productos usan BPS o BPF.","El BPA y los ftalatos salen del cuerpo en horas, así que los cambios pueden ayudar a bajar la exposición."]],
+  ["Lo que muestra la evidencia en la leche humana","7",["Los bisfenoles y los ftalatos se detectan con frecuencia en la leche humana; los bebés lactados pueden ingerirlos.","Hay asociaciones con resultados en bebés, pero no prueban daño.","Lactar sigue siendo la mejor opción."]],
+  ["El protocolo Preguntar–Aconsejar–Ayudar","8",["Tres preguntas sobre hábitos de exposición.","Dos mensajes constantes.","De uno a tres cambios, primero los gratis, confirmados con enseñanza de vuelta."]],
+  ["Hablar de químicos sin causar miedo","8",["Empieza con calma y afirma la lactancia.","Evita afirmar daños que la evidencia no respalda.","Responde las preguntas frecuentes con datos sencillos."]]
+ ],
+ toolsTitle:"Herramientas", tabs:["Protocolo","Cambios","Preguntas","Tarjeta para madres"],
+ protoSteps:[["Preguntar",["¿Comes o bebes alimentos enlatados?","¿Calientas o guardas comida en plástico?","¿Manejas recibos o usas productos de cuidado personal con fragancia?","Si te extraes leche: ¿en qué la guardas y cómo la calientas?"]],["Aconsejar",["Lactar sigue siendo la mejor opción.","«Libre de BPA» no siempre es libre de bisfenoles.","Los cambios pequeños pueden bajar la exposición."]],["Ayudar",["Que escoja de 1 a 3 cambios, empezando por los gratis.","Enseñanza de vuelta: «¿Qué vas a intentar esta semana?»","Compártele la tarjeta: muéstrale el código QR o envíale el enlace."]]],
+ free:"Gratis", low:"Bajo costo",
+ swaps:[["free","Calentar la comida en vidrio o cerámica."],["free","No echar comida caliente en envases plásticos."],["free","Rechazar el recibo impreso y lavarse las manos después de tocarlo."],["free","Calentar la leche en agua tibia, nunca en el microondas."],["low","Habichuelas secas en vez de enlatadas."],["low","Frescos o congelados en vez de enlatados."],["low","Botella de acero o vidrio; botar los envases rayados."],["low","Productos de cuidado personal sin fragancia."]],
+ faq:[["¿Debo dejar de lactar?","No. Lactar sigue siendo la mejor opción, y estos cambios ayudan a bajar la exposición."],["¿Me puedo hacer una prueba de la leche?","No hay una prueba clínica ni valores de referencia para bisfenoles o ftalatos en la leche humana."],["¿Son seguras mis bolsas o envases para guardar leche?","Las bolsas para leche materna y los envases limpios de grado alimentario con tapa son aceptables. Caliéntalos cerrados en agua tibia, nunca en el microondas."],["¿Los productos «libres de BPA» son seguros?","Pueden contener BPS o BPF. Lo que más ayuda es evitar el calor en plásticos y reducir los enlatados."]],
+ cardIntro:"Tarjeta bilingüe para compartir con cada madre al terminar la consejería: muéstrale el QR en tu teléfono o envíale el enlace.",
+ cardQR:"Código QR al video corto para madres (pendiente)", cardLines:["3 cambios gratis para esta semana","Calentar la leche en agua tibia, nunca en el microondas","Lactar sigue siendo lo mejor"],
+ caseTitle:"Caso de la semana", caseIntro:"Un caso corto cada dos semanas después de tu evaluación individual. Tu respuesta no se guarda ni se envía.", week:"Semana",
+ correct:"¡Correcto!", notQuite:"No del todo.", tipL:"Consejo práctico",
+ cases:{
+  1:["Una madre te dice: «Compré biberones libres de BPA, así que ya no me tengo que preocupar».",["«Correcto, con eso es suficiente».","«Esos biberones pueden contener otros bisfenoles. Lo que más ayuda es no calentar la leche ni la comida en plástico».","«Debería dejar de usar biberones»."],1,"«Libre de BPA» no siempre significa libre de bisfenoles: muchos productos usan BPS o BPF. Enfoca la conversación en el calor y en cambios sencillos.","Usa la frase del protocolo tal cual: «Libre de BPA no siempre es libre de bisfenoles»."],
+  3:["Una madre que se extrae leche calienta el biberón en el microondas antes de cada toma.",["«Mejor caliéntalo en el microondas en un envase de vidrio»." ,"«Calienta el envase cerrado en agua tibia; nunca en el microondas».","«Hierve la leche para que esté más limpia»."],1,"El CDC recomienda calentar la leche en agua tibia. El microondas crea puntos muy calientes y calienta el plástico.","Ofrécele el cambio gratis y confírmalo con enseñanza de vuelta."],
+  5:["Una madre preocupada pregunta: «¿Debo dejar de lactar para proteger a mi bebé?».",["«Sí, mientras reduces la exposición»." ,"«No. Lactar sigue siendo lo mejor, y unos cambios pequeños ayudan a bajar la exposición»." ,"«Solo si te haces una prueba de la leche»."],1,"Afirmar la lactancia es un ítem crítico del protocolo. Tampoco existe una prueba clínica de bisfenoles o ftalatos en la leche.","Empieza siempre con calma: el objetivo es reducir la exposición, no generar miedo."],
+  7:["Una madre con poco tiempo y presupuesto toma dos refrescos de lata al día.",["Darle una lista de diez cambios para hacer de inmediato.","Pedirle que escoja de 1 a 3 cambios, empezando por los gratis, y confirmar con enseñanza de vuelta.","Decirle que el refresco de lata le hace daño al bebé."],1,"El paso Ayudar se basa en metas que la madre escoge. Afirmar un daño sin evidencia es un error crítico.","Pregunta: «¿Cuál de estos cambios te parece más fácil esta semana?»."]
+ },
+ evalTitle:"Evaluaciones", evalIntro:"Todas se completan en REDCap, el sistema seguro de la Escuela de Medicina San Juan Bautista. Recibirás un recordatorio por email o texto, según tu preferencia.",
+ linkPending:"No disponible en el prototipo",
+ evals:[["Inicio","Consentimiento, encuesta de inscripción y prueba previa (10 preguntas)","Unos 20 minutos"],["Evaluación individual","Caso de evaluación: lees lo que dice una madre y escoges lo que le dirías en cada momento. Se califica automáticamente; al terminar, verás tu resultado y la retroalimentación en una página privada de REDCap, nunca por email ni texto","Unos 15 minutos, dentro de tus 14 días de adiestramiento"],["Fin del adiestramiento","Prueba de conocimiento, encuesta de reacción y autoeficacia opcional","Unos 15 minutos"],["Semana 8","Encuesta de práctica; sorteo opcional","Unos 5 minutos"]],
+ privacy:"Privacidad: la app no pide tu nombre ni guarda tus respuestas. Las encuestas usan solo un código de estudio, y el CIL no sabrá quién participó."
+},
+en:{
+ sub:"Brief counseling for postpartum care",
+ nav_home:"Home",nav_mod:"Modules",nav_tools:"Tools",nav_case:"Case",nav_eval:"Assessments",
+ proto:"Prototype for the usability check (Stage 1). It is not the training and does not collect or send any data. Videos and REDCap links are not active yet.",
+ eff:"Educational strategies for reducing potential environmental chemical exposures while supporting breastfeeding. The effectiveness of these strategies in reducing chemical concentrations in human milk or improving infant health outcomes has not been established by this project.",
+ joinT:"Want to take part?", joinB:"Check if you're eligible and complete enrollment in REDCap, at your own pace. It takes about 20 minutes.", joinBtn:"Join", joinPending:"Not available in the prototype",
+ hello:"Hello, colleague", heroTitle:"Five minutes can change what a mother knows about bisphenols and phthalates.",
+ heroBody:"Here you'll find the modules, the protocol, the biweekly cases, and your assessments.",
+ quick:"Quick actions",
+ qa:[["herramientas","5-minute protocol","Ask, Advise, Assist"],["caso","Case of the week","Weeks 1, 3, 5, and 7"],["modulos","Modules","4 videos, about 30 minutes"],["evaluaciones","Assessments","Baseline, end of training, and week 8"]],
+ progress:"Your progress", progressNote:"Saved on this device only. The app does not send or store personal data.",
+ steps:[["Consent, survey, and pre-test","In REDCap, before the modules"],["Four modules","About 30 minutes, at your own pace"],["Practice case in the app","About 5 minutes, with model answers"],["Assessment case","About 15 minutes in REDCap; you may consult your card"],["Cases at weeks 1, 3, 5, and 7","2 minutes each"],["Week-8 survey","Practice in the past 7 days"]],
+ of:"of", done:"completed",
+ modTitle:"Modules", modIntro:"Four videos of 7 to 8 minutes and a practice case. Everything is at your own pace, with no live meetings.",
+ pcTitle:"Practice case", pcIntro:"Read what the mother says, write what you would tell her, and compare it with the model answer. Your answer is not saved or sent.", pcYour:"Your answer", pcShow:"Show model answer", pcHide:"Hide model answer", pcModel:"Model answer", pcCheck:"Before the assessment case, check that your counseling: opens calmly, affirms breastfeeding, asks the questions, gives both messages, lets the mother choose 1 to 3 swaps, confirms with teach-back, offers the card, and makes no harm claims without evidence.",
+ pc:[["\"I saw something on the news about chemicals in plastics and got scared. Am I hurting my baby?\"","\"I'm glad you asked. Breastfeeding is still the best thing for your baby. Some plastics, cans, and scented products contain chemicals such as bisphenols and phthalates; there's no proof you're harming your baby, but simple changes can lower your exposure. Can I ask you a few quick questions?\""],["\"I eat a lot of canned food because it's quick, and I microwave everything in the plastic containers.\"","\"Thanks for telling me. Do you handle receipts at work or use scented products? Do you pump? Keep in mind: 'BPA-free' doesn't always mean bisphenol-free.\""],["\"I don't pump. What should I do? I don't have much time.\"","\"Pick one to three changes, free ones first: heat food on a glass or ceramic plate and don't put hot food in plastic. Which one will you try this week? Here's a card; the QR code has a short video.\""]],
+ videoSoon:"Video in production: not available in the prototype. Review the key points.", markDone:"Mark as watched", markUndo:"Watched ✓", min:"min",
+ mods:[
+  ["Where bisphenols and phthalates are found","7",["Bisphenols: cans, heated plastics, and thermal receipts. Phthalates: vinyl plastics, food packaging, and scented products.","\"BPA-free\" isn't always bisphenol-free: many products use BPS or BPF.","BPA and phthalates leave the body within hours, so changes can help lower exposure."]],
+  ["What the human milk evidence shows","7",["Bisphenols and phthalates are frequently detected in human milk; breastfed infants may ingest them.","There are associations with infant outcomes, but they don't prove harm.","Breastfeeding is still the best choice."]],
+  ["The Ask–Advise–Assist protocol","8",["Three questions about exposure habits.","Two constant messages.","One to three changes, free ones first, confirmed with teach-back."]],
+  ["Talking about chemicals without causing fear","8",["Open calmly and affirm breastfeeding.","Avoid harm claims the evidence doesn't support.","Answer common questions with simple facts."]]
+ ],
+ toolsTitle:"Tools", tabs:["Protocol","Swaps","Questions","Mother card"],
+ protoSteps:[["Ask",["Do you eat or drink canned foods?","Do you heat or store food in plastic?","Do you handle receipts or use scented personal care products?","If pumping: what do you store milk in, and how do you warm it?"]],["Advise",["Breastfeeding is still the best choice.","\"BPA-free\" isn't always bisphenol-free.","Small changes can lower exposure."]],["Assist",["She picks 1 to 3 swaps, free ones first.","Teach-back: \"What will you try this week?\"","Share the card: show her the QR code or send her the link."]]],
+ free:"Free", low:"Low cost",
+ swaps:[["free","Heat food in glass or ceramic."],["free","Don't put hot food in plastic containers."],["free","Decline printed receipts and wash hands after touching one."],["free","Warm milk in warm water, never in the microwave."],["low","Dried beans instead of canned."],["low","Fresh or frozen foods instead of canned."],["low","Steel or glass water bottle; toss scratched containers."],["low","Fragrance-free personal care products."]],
+ faq:[["Should I stop breastfeeding?","No. Breastfeeding is still the best choice, and these changes help lower exposure."],["Can I get my milk tested?","There is no clinical test or reference range for bisphenols or phthalates in human milk."],["Are my milk storage bags or containers safe?","Breast milk storage bags and clean, food-grade containers with lids are acceptable. Warm them closed in warm water, never in the microwave."],["Are \"BPA-free\" products safe?","They may contain BPS or BPF. What helps most is avoiding heat in plastics and cutting back on canned foods."]],
+ cardIntro:"Bilingual card to share with each mother at the end of the counseling: show her the QR code on your phone or send her the link.",
+ cardQR:"QR code to the short video for mothers (pending)", cardLines:["3 free swaps for this week","Warm milk in warm water, never in the microwave","Breastfeeding is still best"],
+ caseTitle:"Case of the week", caseIntro:"A short case every two weeks after your individual assessment. Your answer is not saved or sent.", week:"Week",
+ correct:"Correct!", notQuite:"Not quite.", tipL:"Practical tip",
+ cases:{
+  1:["A mother tells you: \"I bought BPA-free bottles, so I don't need to worry anymore.\"",["\"Right, that's enough.\"","\"Those bottles may contain other bisphenols. What helps most is not heating milk or food in plastic.\"","\"You should stop using bottles.\""],1,"\"BPA-free\" doesn't always mean bisphenol-free: many products use BPS or BPF. Focus the conversation on heat and simple swaps.","Use the protocol line as written: \"BPA-free isn't always bisphenol-free.\""],
+  3:["A mother who pumps warms the bottle in the microwave before each feeding.",["\"Better to microwave it in a glass container.\"","\"Warm the closed container in warm water; never in the microwave.\"","\"Boil the milk so it's cleaner.\""],1,"The CDC recommends warming milk in warm water. Microwaves create hot spots and heat the plastic.","Offer the free swap and confirm it with teach-back."],
+  5:["A worried mother asks: \"Should I stop breastfeeding to protect my baby?\"",["\"Yes, while you reduce exposure.\"","\"No. Breastfeeding is still best, and a few small changes help lower exposure.\"","\"Only if you get your milk tested.\""],1,"Affirming breastfeeding is a critical protocol item. There is also no clinical test for bisphenols or phthalates in milk.","Always open calmly: the goal is to lower exposure, not to create fear."],
+  7:["A mother with little time and money drinks two canned sodas a day.",["Give her a list of ten changes to make right away.","Ask her to choose 1 to 3 changes, free ones first, and confirm with teach-back.","Tell her canned soda harms the baby."],1,"The Assist step builds on goals the mother chooses. Claiming harm without evidence is a critical error.","Ask: \"Which of these changes feels easiest this week?\""]
+ },
+ evalTitle:"Assessments", evalIntro:"All are completed in REDCap, the secure system of San Juan Bautista School of Medicine. You'll get an email or text reminder, as you prefer.",
+ linkPending:"Not available in the prototype",
+ evals:[["Baseline","Consent, enrollment survey, and pre-test (10 questions)","About 20 minutes"],["Individual assessment","Assessment case: you read what a mother says and choose what you would tell her at each point. It is scored automatically; when you finish, you'll see your result and feedback on a private REDCap page, never by email or text","About 15 minutes, within your 14-day training window"],["End of training","Knowledge check, reaction survey, and optional self-efficacy","About 15 minutes"],["Week 8","Practice survey; optional raffle","About 5 minutes"]],
+ privacy:"Privacy: the app doesn't ask your name or store your answers. Surveys use only a study code, and CIL won't know who took part."
+}};
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('b5_lang','es');
+let toolTab=0, caseWeek=1, answered={}, pcOpen={}, pcText={};
+const VIEWS=['inicio','modulos','herramientas','caso','evaluaciones'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function T(){return S[lang]}
+function setStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T()[el.dataset.t]});
+  document.getElementById('lang-es').setAttribute('aria-pressed',lang==='es');
+  document.getElementById('lang-en').setAttribute('aria-pressed',lang==='en');
+}
+function notice(){return `<p class="notice">${esc(T().proto)}</p>`}
+function effs(){return `<p class="muted" style="font-size:12.5px;border-left:3px solid var(--sage);padding-left:10px">${esc(T().eff)}</p>`}
+
+function vInicio(){
+  const t=T(), prog=store.get('b5_steps',[]);
+  const n=prog.filter(Boolean).length, tot=t.steps.length;
+  return notice()+`
+  <section class="card hero"><span class="eyebrow">${esc(t.hello)}</span><h1>${esc(t.heroTitle)}</h1><p>${esc(t.heroBody)}</p></section>${effs()}
+  <section class="card"><h2>${esc(t.joinT)}</h2><p class="muted">${esc(t.joinB)}</p><div><button class="btn primary" type="button" disabled title="${esc(t.joinPending)}">${esc(t.joinBtn)}</button> <span class="muted" style="font-size:12.5px">${esc(t.joinPending)}</span></div></section>
+  <section><h2 style="margin-bottom:10px">${esc(t.quick)}</h2><div class="grid2">${t.qa.map(q=>`<button class="qa" type="button" data-go="${q[0]}"><b>${esc(q[1])}</b><span>${esc(q[2])}</span></button>`).join('')}</div></section>
+  <section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>${esc(t.progress)}</h2><span class="muted" style="font-size:13px;font-variant-numeric:tabular-nums">${n} ${esc(t.of)} ${tot} ${esc(t.done)}</span></div>
+  <div class="bar" aria-hidden="true"><i style="width:${Math.round(n/tot*100)}%"></i></div>
+  <ul class="steps">${t.steps.map((s,i)=>`<li><label for="st${i}"><input id="st${i}" type="checkbox" data-step="${i}" ${prog[i]?'checked':''}><span>${esc(s[0])}<small>${esc(s[1])}</small></span></label></li>`).join('')}</ul>
+  <p class="muted" style="font-size:12.5px">${esc(t.progressNote)}</p></section>`;
+}
+function vModulos(){
+  const t=T(), seen=store.get('b5_mods',[]);
+  return notice()+`<section style="display:flex;flex-direction:column;gap:6px"><h1>${esc(t.modTitle)}</h1><p class="muted">${esc(t.modIntro)}</p></section>`+
+  t.mods.map((m,i)=>`<article class="card module"><div class="head"><span class="eyebrow">${lang==='es'?'Módulo':'Module'} ${i+1}</span><span class="pill ${seen[i]?'done':''}">${seen[i]?esc(t.markUndo):m[1]+' '+t.min}</span></div>
+   <h3>${esc(m[0])}</h3><div class="video">${esc(t.videoSoon)}</div>
+   <ul class="pts">${m[2].map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+   <div><button class="btn ${seen[i]?'':'primary'}" type="button" data-mod="${i}">${seen[i]?esc(t.markUndo):esc(t.markDone)}</button></div></article>`).join('')+
+  `<article class="card module"><span class="eyebrow">${esc(t.pcTitle)}</span><p class="muted">${esc(t.pcIntro)}</p>`+
+  t.pc.map((s,i)=>`<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px"><h3>${esc(s[0])}</h3>
+   <label class="muted" style="font-size:13px" for="pc${i}">${esc(t.pcYour)}</label><textarea id="pc${i}" rows="3" style="font:inherit;color:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;width:100%"></textarea>
+   <div><button class="btn" type="button" data-pc="${i}">${esc(pcOpen[i]?t.pcHide:t.pcShow)}</button></div>
+   ${pcOpen[i]?`<div class="fb"><b>${esc(t.pcModel)}</b><p>${esc(s[1])}</p></div>`:''}</div>`).join('')+
+  `<p class="tip">${esc(t.pcCheck)}</p></article>`;
+}
+function vHerr(){
+  const t=T();
+  let body='';
+  if(toolTab===0){body=t.protoSteps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div style="min-width:0"><h3>${esc(s[0])}</h3><ul class="pts" style="margin-top:6px">${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:4px 0">');}
+  if(toolTab===1){body=t.swaps.map(s=>`<div class="swap"><span class="tag ${s[0]}">${esc(s[0]==='free'?t.free:t.low)}</span><span>${esc(s[1])}</span></div>`).join('');}
+  if(toolTab===2){body=t.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');}
+  if(toolTab===3){body=`<p class="muted">${esc(t.cardIntro)}</p><div style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center"><div class="video" style="aspect-ratio:1/1;font-size:11px">${esc(t.cardQR)}</div><ul class="pts">${t.cardLines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${effs()}`;}
+  return notice()+`<h1>${esc(t.toolsTitle)}</h1><div class="tabs" role="tablist">${t.tabs.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===toolTab}" data-tab="${i}">${esc(x)}</button>`).join('')}</div><section class="card">${body}</section>`;
+}
+function vCaso(){
+  const t=T(), c=t.cases[caseWeek], a=answered[caseWeek];
+  return notice()+`<section style="display:flex;flex-direction:column;gap:6px"><h1>${esc(t.caseTitle)}</h1><p class="muted">${esc(t.caseIntro)}</p></section>
+  <div class="weeks" role="tablist">${[1,3,5,7].map(w=>`<button type="button" role="tab" aria-selected="${w===caseWeek}" data-week="${w}">${esc(t.week)} ${w}</button>`).join('')}</div>
+  <section class="card"><span class="eyebrow">${esc(t.week)} ${caseWeek}</span><h3>${esc(c[0])}</h3>
+  <div style="display:flex;flex-direction:column;gap:8px">${c[1].map((o,i)=>`<button type="button" class="opt ${a!==undefined?(i===c[2]?'right':(i===a?'wrong':'')):''}" data-opt="${i}" ${a!==undefined?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${a!==undefined?`<div class="fb" role="status"><b>${esc(a===c[2]?t.correct:t.notQuite)}</b><p>${esc(c[3])}</p><p class="tip"><strong>${esc(t.tipL)}:</strong> ${esc(c[4])}</p></div>`:''}</section>`;
+}
+function vEval(){
+  const t=T();
+  return notice()+`<section style="display:flex;flex-direction:column;gap:6px"><h1>${esc(t.evalTitle)}</h1><p class="muted">${esc(t.evalIntro)}</p></section>
+  <section class="card">${t.evals.map(e=>`<div class="ev"><div class="when">${esc(e[0])}</div><div class="body"><p>${esc(e[1])}</p><p class="muted" style="font-size:13px">${esc(e[2])}</p><div><button class="btn" type="button" disabled>${esc(t.linkPending)}</button></div></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:4px 0">')}</section>
+  <p class="muted" style="font-size:13px">${esc(t.privacy)}</p><p class="muted" style="font-size:11.5px">v0.9-etapa1 · 2026-12</p>`;
+}
+function current(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
+function render(){
+  setStatic();
+  const v=current(), el=document.getElementById('view');
+  el.innerHTML={inicio:vInicio,modulos:vModulos,herramientas:vHerr,caso:vCaso,evaluaciones:vEval}[v]();
+  document.querySelectorAll('nav.tabbar a').forEach(a=>{a.toggleAttribute('aria-current',a.dataset.v===v); if(a.dataset.v===v)a.setAttribute('aria-current','page')});
+}
+document.getElementById('view').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.go){location.hash=b.dataset.go;return}
+  if(b.dataset.pc!==undefined){document.querySelectorAll('textarea[id^=pc]').forEach(x=>pcText[x.id]=x.value);pcOpen[+b.dataset.pc]=!pcOpen[+b.dataset.pc];render();document.querySelectorAll('textarea[id^=pc]').forEach(x=>{if(pcText[x.id])x.value=pcText[x.id]});return}
+  if(b.dataset.mod!==undefined){const s=store.get('b5_mods',[]);s[+b.dataset.mod]=!s[+b.dataset.mod];store.set('b5_mods',s);render();return}
+  if(b.dataset.tab!==undefined){toolTab=+b.dataset.tab;render();return}
+  if(b.dataset.week!==undefined){caseWeek=+b.dataset.week;render();return}
+  if(b.dataset.opt!==undefined){answered[caseWeek]=+b.dataset.opt;render();return}
+});
+document.getElementById('view').addEventListener('change',e=>{
+  const i=e.target.dataset&&e.target.dataset.step; if(i===undefined)return;
+  const s=store.get('b5_steps',[]); s[+i]=e.target.checked; store.set('b5_steps',s); render();
+});
+document.getElementById('lang-es').onclick=()=>{lang='es';store.set('b5_lang',lang);render()};
+document.getElementById('lang-en').onclick=()=>{lang='en';store.set('b5_lang',lang);render()};
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+render();
+})();
+</script>
+</body></html>
