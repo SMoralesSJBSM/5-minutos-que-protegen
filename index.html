@@ -163,7 +163,7 @@ const S = {
 es:{
  sub:"Consejería breve para el cuidado posparto",
  nav_home:"Inicio",nav_mod:"Módulos",nav_tools:"Herramientas",nav_case:"Caso",nav_eval:"Evaluaciones",
- proto:"Prototipo para la prueba de usabilidad (Etapa 1). No es el adiestramiento y no recoge ni envía datos. Los videos y los enlaces de REDCap aún no están activos. Versión v0.9-etapa1 (14 dic 2026).",
+ proto:"Prototipo para la prueba de usabilidad (Etapa 1). No es el adiestramiento y no recoge ni envía datos. Los videos y los enlaces de REDCap aún no están activos. Versión v0.9.1-etapa1 (18 dic 2026).",
  eff:"Estrategias educativas para reducir la posible exposición a químicos ambientales mientras se apoya la lactancia. Este proyecto no ha demostrado que estas estrategias reduzcan los químicos en la leche materna ni que mejoren la salud de los bebés.",
  joinT:"¿Quieres participar?", joinB:"Revisa si eres elegible y completa tu inscripción en REDCap, a tu ritmo. Toma unos 20 minutos.", joinBtn:"Quiero participar", joinPending:"No disponible en el prototipo",
  hello:"Hola, colega", heroTitle:"Cinco minutos pueden cambiar lo que una madre sabe sobre los bisfenoles.",
@@ -206,7 +206,7 @@ es:{
 en:{
  sub:"Brief counseling for postpartum care",
  nav_home:"Home",nav_mod:"Modules",nav_tools:"Tools",nav_case:"Case",nav_eval:"Assessments",
- proto:"Prototype for the usability check (Stage 1). It is not the training and does not collect or send any data. Videos and REDCap links are not active yet. Version v0.9-stage1 (Dec 14, 2026).",
+ proto:"Prototype for the usability check (Stage 1). It is not the training and does not collect or send any data. Videos and REDCap links are not active yet. Version v0.9.1-stage1 (Dec 18, 2026).",
  eff:"Educational strategies for reducing potential environmental chemical exposures while supporting breastfeeding. The effectiveness of these strategies in reducing chemical concentrations in human milk or improving infant health outcomes has not been established by this project.",
  joinT:"Want to take part?", joinB:"Check if you're eligible and complete enrollment in REDCap, at your own pace. It takes about 20 minutes.", joinBtn:"Join", joinPending:"Not available in the prototype",
  hello:"Hello, colleague", heroTitle:"Five minutes can change what a mother knows about bisphenols.",
@@ -309,8 +309,8 @@ function vHerr(){
   if(toolTab===0){body=t.protoSteps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div style="min-width:0"><h3>${esc(s[0])}</h3><ul class="pts" style="margin-top:6px">${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:4px 0">');}
   if(toolTab===1){body=t.swaps.map(s=>`<div class="swap"><span class="tag ${s[0]}">${esc(s[0]==='free'?t.free:t.low)}</span><span>${esc(s[1])}</span></div>`).join('');}
   if(toolTab===2){body=t.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');}
-  if(toolTab===3){body=`<p class="muted">${esc(t.cardIntro)}</p><div style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center"><div class="video" style="aspect-ratio:1/1;font-size:11px">${esc(t.cardQR)}</div><ul class="pts">${t.cardLines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${effs()}`;}
-  return notice()+`<h1>${esc(t.toolsTitle)}</h1><div class="tabs" role="tablist">${t.tabs.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===toolTab}" data-tab="${i}">${esc(x)}</button>`).join('')}</div><section class="card">${body}</section>`;
+  if(toolTab===3){body=`<p class="muted">${esc(t.cardIntro)}</p><div style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center"><div class="video" style="aspect-ratio:1/1;font-size:11px">${esc(t.cardQR)}</div><ul class="pts">${t.cardLines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;}
+  return notice()+`<h1>${esc(t.toolsTitle)}</h1><div class="tabs" role="tablist">${t.tabs.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===toolTab}" data-tab="${i}">${esc(x)}</button>`).join('')}</div><section class="card">${body}</section>${effs()}`;
 }
 function vCaso(){
   const t=T(), c=t.cases[caseWeek], a=answered[caseWeek];
@@ -324,7 +324,7 @@ function vEval(){
   const t=T();
   return notice()+`<section style="display:flex;flex-direction:column;gap:6px"><h1>${esc(t.evalTitle)}</h1><p class="muted">${esc(t.evalIntro)}</p></section>
   <section class="card">${t.evals.map(e=>`<div class="ev"><div class="when">${esc(e[0])}</div><div class="body"><p>${esc(e[1])}</p><p class="muted" style="font-size:13px">${esc(e[2])}</p><div><button class="btn" type="button" disabled>${esc(t.linkPending)}</button></div></div></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:4px 0">')}</section>
-  <p class="muted" style="font-size:13px">${esc(t.privacy)}</p><p class="muted" style="font-size:11.5px">v0.9-etapa1 · 2026-12</p>`;
+  <p class="muted" style="font-size:13px">${esc(t.privacy)}</p><p class="muted" style="font-size:11.5px">v0.9.1-etapa1 · 2026-12</p>`;
 }
 function current(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 function render(){
